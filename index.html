@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ojasvi 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+background:black;
+color:white;
+text-align:center;
+}
+
+/* Cinematic Intro */
+#intro{
+position:fixed;
+width:100%;
+height:100vh;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:10;
+animation:fadeOut 3s forwards;
+animation-delay:4s;
+}
+
+#intro h1{
+font-size:3rem;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px red;}
+to{text-shadow:0 0 40px orange;}
+}
+
+@keyframes fadeOut{
+to{opacity:0;visibility:hidden;}
+}
+
+/* Main Background */
+.main{
+background:linear-gradient(-45deg,#ff4da6,#ff1a75,#ff80bf,#ff3385);
+background-size:400% 400%;
+animation:gradient 10s ease infinite;
+min-height:100vh;
+padding-bottom:100px;
+}
+
+@keyframes gradient{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* Buttons */
+.btn{
+padding:15px 35px;
+font-size:1.2rem;
+border:none;
+border-radius:40px;
+cursor:pointer;
+margin:20px;
+transition:0.3s;
+}
+
+.yes-btn{
+background:white;
+color:#ff1a75;
+font-weight:bold;
+}
+
+.yes-btn:hover{
+transform:scale(1.2);
+}
+
+.no-btn{
+background:#111;
+color:white;
+position:relative;
+}
+
+/* Slideshow */
+.slideshow{
+width:250px;
+height:300px;
+margin:30px auto;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 40px rgba(255,255,255,0.5);
+}
+
+.slideshow img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* Love Letter */
+#letter{
+display:none;
+max-width:600px;
+margin:20px auto;
+background:white;
+color:#ff1a75;
+padding:20px;
+border-radius:20px;
+animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* Ring animation */
+.ring{
+font-size:80px;
+animation:pop 1s infinite alternate;
+}
+
+@keyframes pop{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+to{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Cinematic Intro -->
+<div id="intro">
+<h1>Loading Love Story... 💖</h1>
+<p>Since 23 January 2026 ❤️</p>
+</div>
+
+<div class="main">
+
+<h1 style="padding-top:80px;">Ojasvi, Will You Be My Valentine? 💖</h1>
+
+<p>
+Since 23 January 2026, my life upgraded to premium version.
+No ads. No bugs. Unlimited love subscription activated. 😌❤️
+</p>
+
+<div id="daysCounter"></div>
+
+<div class="slideshow">
+<img id="slide" src="photo1.jpg">
+</div>
+
+<button class="btn yes-btn" onclick="showRing()">YES OBVIOUSLY 😍</button>
+<button class="btn no-btn" id="noBtn" onmouseover="escape()">No 🤔</button>
+
+<br>
+<button class="btn yes-btn" onclick="unlockLetter()">Unlock Secret Love Letter 💌</button>
+
+<div id="letter">
+<h2>My Love Letter to Ojasvi 💖</h2>
+<p>
+You are my peace, my happiness, my favorite notification.
+Every day with you feels like a beautiful chapter.
+I don’t just want today with you...
+I want every tomorrow too.
+</p>
+</div>
+
+<div id="proposal"></div>
+
+</div>
+
+<!-- Background Romantic Song -->
+<audio id="bgMusic" loop>
+  <source src="yoursong.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("click", function() {
+    const music = document.getElementById("bgMusic");
+    music.play();
+}, { once: true });
+</script>
+
+<script>
+
+/* Days Together Counter */
+const startDate = new Date("January 23, 2026");
+const today = new Date();
+const diffDays = Math.floor((today-startDate)/(1000*60*60*24));
+document.getElementById("daysCounter").innerHTML=
+"We have been together for 💕 "+diffDays+" days";
+
+/* Slideshow */
+const imgs=[
+"photo1.jpg"
+];
+let i=0;
+setInterval(()=>{
+i=(i+1)%imgs.length;
+document.getElementById("slide").src=imgs[i];
+},3000);
+
+/* Floating Hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.bottom="-10px";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},400);
+
+/* Escape NO button */
+function escape(){
+let btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"vw";
+btn.style.top=Math.random()*80+"vh";
+}
+
+/* Unlock Letter */
+function unlockLetter(){
+document.getElementById("letter").style.display="block";
+}
+
+/* Show Ring */
+function showRing(){
+document.getElementById("proposal").innerHTML=
+`<div class="ring">💍</div>
+<h1>SHE SAID YESSSS 💖🔥</h1>
+<p>Ojasvi just made me the happiest human alive 😭❤️</p>`;
+}
+
+</script>
+
+</body>
+</html>
